@@ -10,23 +10,24 @@ struct Anchor {
 
 int main(void)
 {
-    const int width = 960;
-    const int height = 540;
-    const int rad = 20;
+    const int width = 1280;
+    const int height = 720;
+    const int rad = 30;
     Anchor mount = { width/2, 200};
     float bobx=width/2.0f;
     float boby=mount.y+height/3;
     float bobvelY=0.0f;
     float restLength = 100.0f;
-    float k = 20.0f;
+    float k =15.0f;
     float mass = 5.0f;
     bool isDragging= false;
 
     Color bg = GetColor(0x1D1F28FF);
     Color primary = GetColor(0xFD2E48FF);
-
+    
+    SetConfigFlags(FLAG_MSAA_4X_HINT | FLAG_WINDOW_HIGHDPI);
     InitWindow(width,height,"testing");
-    SetTargetFPS(60);
+    SetTargetFPS(GetMonitorRefreshRate(GetCurrentMonitor()));
     rlImGuiSetup(true);
     while(!WindowShouldClose()){
 
@@ -67,7 +68,7 @@ int main(void)
         ImGui::End();
         rlImGuiEnd();        
         DrawLine(mount.x,mount.y,(int)bobx,(int)boby,WHITE);
-        DrawCircle(mount.x,mount.y,5,WHITE);
+        DrawCircle(mount.x,mount.y,6,WHITE);
         DrawCircle((int)bobx,(int)boby,rad,primary);
         EndDrawing();
     } 
