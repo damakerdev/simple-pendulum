@@ -1,6 +1,7 @@
 #include "raylib.h"
-#define RAYGUI_IMPLEMENTATION
-#include "raygui.h"
+
+#include "imgui.h"
+#include "rlImGui.h"
 
 struct Anchor {
     int x;
@@ -34,6 +35,9 @@ int main(void)
         }
         BeginDrawing();
         ClearBackground(bg);
+
+        rlImGuiBegin();
+        ImGui::ShowDemoWindow();
         
         if(IsMouseButtonDown(MOUSE_LEFT_BUTTON)){
             isDragging=true;
@@ -57,7 +61,6 @@ int main(void)
         DrawText(TextFormat("Force: %.2f",force),20,50,20,WHITE);
         DrawText(TextFormat("VelocityY: %.2f",bobvelY),20,80,20,WHITE);
         DrawText(TextFormat("Mass:"),20,110,20,WHITE);
-        GuiSliderBar((Rectangle){80,110,100,20},"", TextFormat("%.2f",mass),&mass,0.5f,20.0f);
         DrawText(TextFormat("Spring Const: %.2f",k),20,170,20,WHITE);
 
 
@@ -66,6 +69,7 @@ int main(void)
         DrawCircle((int)bobx,(int)boby,rad,primary);
         EndDrawing();
     } 
+    rlImGuiShutdown();
     CloseWindow();
     return 0;
 }
