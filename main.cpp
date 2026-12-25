@@ -27,6 +27,7 @@ int main(void)
 
     InitWindow(width,height,"testing");
     SetTargetFPS(60);
+    rlImGuiSetup(true);
     while(!WindowShouldClose()){
 
         float dt = GetFrameTime();
@@ -37,7 +38,7 @@ int main(void)
         ClearBackground(bg);
 
         rlImGuiBegin();
-        ImGui::ShowDemoWindow();
+        // ImGui::ShowDemoWindow();
         
         if(IsMouseButtonDown(MOUSE_LEFT_BUTTON)){
             isDragging=true;
@@ -56,14 +57,15 @@ int main(void)
             bobvelY+=accel*dt;
             boby+=bobvelY*dt;
         }       
-        
-        DrawText(TextFormat("Stretch: %.2f",stretch),20,20,20,WHITE);
-        DrawText(TextFormat("Force: %.2f",force),20,50,20,WHITE);
-        DrawText(TextFormat("VelocityY: %.2f",bobvelY),20,80,20,WHITE);
-        DrawText(TextFormat("Mass:"),20,110,20,WHITE);
-        DrawText(TextFormat("Spring Const: %.2f",k),20,170,20,WHITE);
 
-
+        ImGui::Begin("Settings");
+        ImGui::SliderFloat("Mass",&mass,0.0f,20.0f);
+        ImGui::SliderFloat("Spring Const",&k,0.0f,100.0f);
+        ImGui::Text("Stretch: %.2f",stretch);
+        ImGui::Text("Force: %.2f",force);
+        ImGui::Text("VelocityY: %.2f",bobvelY);
+        ImGui::End();
+        rlImGuiEnd();        
         DrawLine(mount.x,mount.y,(int)bobx,(int)boby,WHITE);
         DrawCircle(mount.x,mount.y,5,WHITE);
         DrawCircle((int)bobx,(int)boby,rad,primary);
